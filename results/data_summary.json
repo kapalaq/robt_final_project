@@ -1,0 +1,113 @@
+{
+  "dataset": "FashionMNIST",
+  "source": "torchvision.datasets.FashionMNIST (Xiao, Rasul, Vollgraf, 2017)",
+  "image_shape": [
+    1,
+    28,
+    28
+  ],
+  "split_seed": 42,
+  "train_seeds": [
+    0,
+    1,
+    2
+  ],
+  "packages": {
+    "python": "3.15.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1",
+    "nbconvert": "7.17.2"
+  },
+  "device": {
+    "selected_device": "cpu",
+    "cuda_available": false,
+    "cuda_device_name": null,
+    "mps_built": true,
+    "mps_available": false,
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "torch_num_threads": 4
+  },
+  "partitions": {
+    "train": 54000,
+    "val": 6000,
+    "test": 10000
+  },
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "class_counts": {
+    "train": {
+      "T-shirt/top": 5400,
+      "Trouser": 5400,
+      "Pullover": 5400,
+      "Dress": 5400,
+      "Coat": 5400,
+      "Sandal": 5400,
+      "Shirt": 5400,
+      "Sneaker": 5400,
+      "Bag": 5400,
+      "Ankle boot": 5400
+    },
+    "val": {
+      "T-shirt/top": 600,
+      "Trouser": 600,
+      "Pullover": 600,
+      "Dress": 600,
+      "Coat": 600,
+      "Sandal": 600,
+      "Shirt": 600,
+      "Sneaker": 600,
+      "Bag": 600,
+      "Ankle boot": 600
+    },
+    "test": {
+      "T-shirt/top": 1000,
+      "Trouser": 1000,
+      "Pullover": 1000,
+      "Dress": 1000,
+      "Coat": 1000,
+      "Sandal": 1000,
+      "Shirt": 1000,
+      "Sneaker": 1000,
+      "Bag": 1000,
+      "Ankle boot": 1000
+    }
+  },
+  "normalization": {
+    "computed_on": "train_split_only_54000",
+    "pixel_scale": "[0, 1]",
+    "ddof": 0,
+    "train_mean": 0.2862090077697746,
+    "train_std": 0.3531597432932429
+  },
+  "integrity_checks": {
+    "train_val_disjoint": true,
+    "train_val_covers_60000": true,
+    "no_nans": true,
+    "exact_class_balance_10pct": true,
+    "image_hw": [
+      28,
+      28
+    ],
+    "independent_images_no_group_id": true,
+    "official_test_untouched": true
+  }
+}

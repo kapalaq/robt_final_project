@@ -1,0 +1,42 @@
+# Frozen Settings
+
+dataset: FashionMNIST
+data_dir: data
+results_dir: results
+checkpoints_dir: results/checkpoints
+figures_dir: results/figures
+
+num_classes: 10
+image_shape: [1, 28, 28]
+class_names:
+  - "T-shirt/top"
+  - "Trouser"
+  - "Pullover"
+  - "Dress"
+  - "Coat"
+  - "Sandal"
+  - "Shirt"
+  - "Sneaker"
+  - "Bag"
+  - "Ankle boot"
+
+primary_metric: macro_f1
+split_seed: 42
+train_size: 54000
+val_size: 6000
+test_size: 10000
+train_seeds: [0, 1, 2]
+use_augmentation: false
+
+baseline:
+  C_grid: [0.01, 0.1, 1.0, 10.0]
+  solver: lbfgs
+  max_iter: 500
+
+cnn:
+  lr: 0.001
+  batch_size: 64
+  max_epochs: 30
+  early_stopping_patience: 5
+  weight_decay: 0.0
+  dropout_p: 0.5

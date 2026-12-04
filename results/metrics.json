@@ -1,0 +1,1983 @@
+{
+  "environment": {
+    "packages": {
+      "python": "3.15.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "scikit_learn": "1.9.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.4",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "nbconvert": "7.17.2"
+    },
+    "dataset": "FashionMNIST",
+    "source": "torchvision.datasets.FashionMNIST (Xiao, Rasul, Vollgraf, 2017)",
+    "image_shape": [
+      1,
+      28,
+      28
+    ],
+    "primary_metric": "macro_f1",
+    "hyperparameters": {
+      "baseline": {
+        "C_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "solver": "lbfgs",
+        "max_iter": 500
+      },
+      "cnn": {
+        "lr": 0.001,
+        "batch_size": 64,
+        "max_epochs": 30,
+        "early_stopping_patience": 5,
+        "weight_decay": 0.0,
+        "dropout_p": 0.5
+      },
+      "train_seeds": [
+        0,
+        1,
+        2
+      ],
+      "use_augmentation": false
+    }
+  },
+  "hardware": {
+    "selected_device": "cpu",
+    "cuda_available": false,
+    "cuda_device_name": null,
+    "mps_built": true,
+    "mps_available": false,
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "torch_num_threads": 4
+  },
+  "split": {
+    "train_size": 54000,
+    "val_size": 6000,
+    "test_size": 10000,
+    "split_seed": 42,
+    "stratified": true,
+    "exact_class_balance_pct": 10.0,
+    "train_mean": 0.2862090077697746,
+    "train_std": 0.3531597432932429,
+    "normalization_computed_on": "train_split_only_54000"
+  },
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "baseline": {
+    "model": "LogisticRegression",
+    "best_C": 0.01,
+    "c_grid_results": [
+      {
+        "C": 0.01,
+        "val_acc": 0.864,
+        "val_macro_f1": 0.8633374222422578,
+        "n_iter": 467,
+        "converged": true,
+        "fit_time_sec": 6.3846
+      },
+      {
+        "C": 0.1,
+        "val_acc": 0.8598333333333333,
+        "val_macro_f1": 0.859377418536179,
+        "n_iter": 500,
+        "converged": false,
+        "fit_time_sec": 6.6489
+      },
+      {
+        "C": 1.0,
+        "val_acc": 0.8573333333333333,
+        "val_macro_f1": 0.8566433188558584,
+        "n_iter": 500,
+        "converged": false,
+        "fit_time_sec": 6.6475
+      },
+      {
+        "C": 10.0,
+        "val_acc": 0.8525,
+        "val_macro_f1": 0.8519759807379066,
+        "n_iter": 500,
+        "converged": false,
+        "fit_time_sec": 6.5188
+      }
+    ],
+    "val_acc": 0.864,
+    "val_macro_f1": 0.8633374222422578,
+    "test_acc": 0.8452,
+    "test_macro_f1": 0.844336807015495,
+    "per_class_f1": {
+      "T-shirt/top": 0.810515873015873,
+      "Trouser": 0.9646107178968655,
+      "Pullover": 0.7328699106256207,
+      "Dress": 0.850709740577582,
+      "Coat": 0.7491408934707904,
+      "Sandal": 0.9356962025316455,
+      "Shirt": 0.5954760652288269,
+      "Sneaker": 0.9237579931136252,
+      "Bag": 0.938061938061938,
+      "Ankle boot": 0.9425287356321839
+    },
+    "confusion_matrix": [
+      [
+        817,
+        1,
+        14,
+        49,
+        5,
+        2,
+        98,
+        1,
+        12,
+        1
+      ],
+      [
+        3,
+        954,
+        4,
+        27,
+        6,
+        0,
+        4,
+        0,
+        2,
+        0
+      ],
+      [
+        25,
+        5,
+        738,
+        11,
+        126,
+        1,
+        83,
+        1,
+        10,
+        0
+      ],
+      [
+        28,
+        12,
+        15,
+        869,
+        30,
+        1,
+        39,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        1,
+        111,
+        36,
+        763,
+        0,
+        82,
+        0,
+        7,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        924,
+        0,
+        44,
+        5,
+        25
+      ],
+      [
+        139,
+        4,
+        126,
+        38,
+        105,
+        1,
+        566,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        939,
+        0,
+        31
+      ],
+      [
+        3,
+        1,
+        6,
+        12,
+        2,
+        4,
+        27,
+        5,
+        939,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        2,
+        43,
+        0,
+        943
+      ]
+    ],
+    "param_count": 7850,
+    "fit_time_sec": 6.3741,
+    "n_iter": 467
+  },
+  "cnn_plain": {
+    "model_type": "cnn_plain",
+    "dropout_p": 0.0,
+    "param_count": 206922,
+    "per_seed": [
+      {
+        "seed": 0,
+        "param_count": 206922,
+        "best_epoch": 9,
+        "epochs_run": 14,
+        "wall_clock_sec": 70.06652916688472,
+        "best_val_loss": 0.2198060978651047,
+        "best_val_acc": 0.9233333333333333,
+        "best_val_macro_f1": 0.9229890216393694,
+        "train_loss_at_best": 0.13595140871515982,
+        "train_acc_at_best": 0.9494444444444444,
+        "final_train_loss": 0.07219439189191218,
+        "final_train_acc": 0.9736851851851852,
+        "final_val_acc": 0.9288333333333333,
+        "train_val_acc_gap_at_best": 0.026111111111111085,
+        "train_val_acc_gap_final": 0.04485185185185192,
+        "test_loss": 0.260348606133461,
+        "test_acc": 0.9124,
+        "test_macro_f1": 0.9116834455696484,
+        "per_class_f1": {
+          "T-shirt/top": 0.8545627376425855,
+          "Trouser": 0.9875062468765617,
+          "Pullover": 0.8722466960352423,
+          "Dress": 0.9181494661921709,
+          "Coat": 0.8612064737616478,
+          "Sandal": 0.9809619238476954,
+          "Shirt": 0.7389428263214671,
+          "Sneaker": 0.95669099756691,
+          "Bag": 0.9858728557013118,
+          "Ankle boot": 0.9606942317508933
+        },
+        "confusion_matrix": [
+          [
+            899,
+            1,
+            10,
+            6,
+            3,
+            2,
+            76,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            988,
+            0,
+            6,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            17,
+            1,
+            891,
+            6,
+            46,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            37,
+            9,
+            9,
+            903,
+            19,
+            0,
+            22,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            70,
+            22,
+            878,
+            0,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            979,
+            0,
+            13,
+            0,
+            8
+          ],
+          [
+            146,
+            2,
+            60,
+            20,
+            86,
+            0,
+            685,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            983,
+            0,
+            9
+          ],
+          [
+            3,
+            0,
+            3,
+            4,
+            3,
+            2,
+            2,
+            5,
+            977,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            53,
+            0,
+            941
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_plain_seed0.pt"
+      },
+      {
+        "seed": 1,
+        "param_count": 206922,
+        "best_epoch": 6,
+        "epochs_run": 11,
+        "wall_clock_sec": 60.617977040819824,
+        "best_val_loss": 0.21372087903817494,
+        "best_val_acc": 0.9245,
+        "best_val_macro_f1": 0.9243132551771648,
+        "train_loss_at_best": 0.18088108313525164,
+        "train_acc_at_best": 0.9331296296296296,
+        "final_train_loss": 0.09822787245997676,
+        "final_train_acc": 0.9640555555555556,
+        "final_val_acc": 0.9256666666666666,
+        "train_val_acc_gap_at_best": 0.008629629629629654,
+        "train_val_acc_gap_final": 0.03838888888888892,
+        "test_loss": 0.2557304914236069,
+        "test_acc": 0.9105,
+        "test_macro_f1": 0.9101839826753064,
+        "per_class_f1": {
+          "T-shirt/top": 0.8579970104633782,
+          "Trouser": 0.9849548645937813,
+          "Pullover": 0.8616161616161616,
+          "Dress": 0.9105134474327629,
+          "Coat": 0.8632218844984803,
+          "Sandal": 0.9798387096774194,
+          "Shirt": 0.7530364372469636,
+          "Sneaker": 0.9546586945690084,
+          "Bag": 0.9752475247524752,
+          "Ankle boot": 0.9607550919026329
+        },
+        "confusion_matrix": [
+          [
+            861,
+            2,
+            6,
+            23,
+            3,
+            1,
+            95,
+            0,
+            9,
+            0
+          ],
+          [
+            1,
+            982,
+            2,
+            12,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            25,
+            1,
+            853,
+            8,
+            46,
+            0,
+            61,
+            0,
+            6,
+            0
+          ],
+          [
+            13,
+            6,
+            6,
+            931,
+            14,
+            0,
+            26,
+            0,
+            4,
+            0
+          ],
+          [
+            2,
+            1,
+            58,
+            34,
+            852,
+            0,
+            48,
+            0,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            972,
+            0,
+            18,
+            0,
+            9
+          ],
+          [
+            99,
+            2,
+            55,
+            32,
+            57,
+            1,
+            744,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            958,
+            0,
+            37
+          ],
+          [
+            4,
+            0,
+            0,
+            5,
+            1,
+            1,
+            1,
+            3,
+            985,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            28,
+            0,
+            967
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_plain_seed1.pt"
+      },
+      {
+        "seed": 2,
+        "param_count": 206922,
+        "best_epoch": 7,
+        "epochs_run": 12,
+        "wall_clock_sec": 82.79896270809695,
+        "best_val_loss": 0.20332796768347422,
+        "best_val_acc": 0.926,
+        "best_val_macro_f1": 0.9261922009481838,
+        "train_loss_at_best": 0.16592046723321632,
+        "train_acc_at_best": 0.9375555555555556,
+        "final_train_loss": 0.09214203613886127,
+        "final_train_acc": 0.9658518518518519,
+        "final_val_acc": 0.9245,
+        "train_val_acc_gap_at_best": 0.011555555555555541,
+        "train_val_acc_gap_final": 0.04135185185185186,
+        "test_loss": 0.23953790674209594,
+        "test_acc": 0.9144,
+        "test_macro_f1": 0.9146209980431337,
+        "per_class_f1": {
+          "T-shirt/top": 0.8625641025641025,
+          "Trouser": 0.9904952476238119,
+          "Pullover": 0.8755622188905547,
+          "Dress": 0.9072270630445926,
+          "Coat": 0.8685491723466408,
+          "Sandal": 0.9835247129306041,
+          "Shirt": 0.7515986227250369,
+          "Sneaker": 0.9597644749754661,
+          "Bag": 0.9815828770532603,
+          "Ankle boot": 0.9653414882772681
+        },
+        "confusion_matrix": [
+          [
+            841,
+            0,
+            17,
+            14,
+            3,
+            1,
+            117,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            990,
+            0,
+            8,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            15,
+            0,
+            876,
+            8,
+            47,
+            0,
+            54,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            6,
+            8,
+            885,
+            40,
+            0,
+            48,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            45,
+            14,
+            892,
+            0,
+            46,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            985,
+            0,
+            10,
+            1,
+            4
+          ],
+          [
+            80,
+            1,
+            55,
+            19,
+            72,
+            0,
+            764,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            978,
+            0,
+            11
+          ],
+          [
+            4,
+            1,
+            0,
+            3,
+            0,
+            2,
+            2,
+            2,
+            986,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            48,
+            0,
+            947
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_plain_seed2.pt"
+      }
+    ],
+    "summary": {
+      "test_acc": {
+        "mean": 0.9124333333333333,
+        "std": 0.001950213663508017,
+        "std_ddof": 1
+      },
+      "test_macro_f1": {
+        "mean": 0.9121628087626962,
+        "std": 0.0022570153182290362,
+        "std_ddof": 1
+      },
+      "test_loss": {
+        "mean": 0.251872334766388,
+        "std": 0.010928647303448525,
+        "std_ddof": 1
+      },
+      "best_val_loss": {
+        "mean": 0.21228498152891795,
+        "std": 0.008332379300866473,
+        "std_ddof": 1
+      },
+      "best_val_acc": {
+        "mean": 0.9246111111111112,
+        "std": 0.0013368010461684617,
+        "std_ddof": 1
+      },
+      "best_val_macro_f1": {
+        "mean": 0.924498159254906,
+        "std": 0.0016095749623978978,
+        "std_ddof": 1
+      },
+      "train_loss_at_best": {
+        "mean": 0.16091765302787595,
+        "std": 0.02287881166830415,
+        "std_ddof": 1
+      },
+      "train_acc_at_best": {
+        "mean": 0.9400432098765431,
+        "std": 0.00843709746452957,
+        "std_ddof": 1
+      },
+      "final_train_loss": {
+        "mean": 0.08752143349691673,
+        "std": 0.013617929512338048,
+        "std_ddof": 1
+      },
+      "final_train_acc": {
+        "mean": 0.9678641975308642,
+        "std": 0.005120507108660246,
+        "std_ddof": 1
+      },
+      "final_val_acc": {
+        "mean": 0.9263333333333333,
+        "std": 0.002242270674512269,
+        "std_ddof": 1
+      },
+      "train_val_acc_gap_at_best": {
+        "mean": 0.015432098765432093,
+        "std": 0.00936329211017015,
+        "std_ddof": 1
+      },
+      "train_val_acc_gap_final": {
+        "mean": 0.0415308641975309,
+        "std": 0.0032351980820479937,
+        "std_ddof": 1
+      },
+      "best_epoch": {
+        "mean": 7.333333333333333,
+        "std": 1.5275252316519465,
+        "std_ddof": 1
+      },
+      "epochs_run": {
+        "mean": 12.333333333333334,
+        "std": 1.5275252316519468,
+        "std_ddof": 1
+      },
+      "wall_clock_sec": {
+        "mean": 71.16115630526717,
+        "std": 11.130933820756049,
+        "std_ddof": 1
+      }
+    },
+    "per_class_f1_mean": {
+      "T-shirt/top": 0.858374616890022,
+      "Trouser": 0.9876521196980517,
+      "Pullover": 0.8698083588473194,
+      "Dress": 0.9119633255565088,
+      "Coat": 0.8643258435355895,
+      "Sandal": 0.9814417821519063,
+      "Shirt": 0.7478592954311559,
+      "Sneaker": 0.9570380557037949,
+      "Bag": 0.9809010858356824,
+      "Ankle boot": 0.9622636039769313
+    },
+    "per_class_f1_std": {
+      "T-shirt/top": 0.004014025424919843,
+      "Trouser": 0.002773070534605955,
+      "Pullover": 0.007285756278978089,
+      "Dress": 0.005603689191938185,
+      "Coat": 0.0037937909528894496,
+      "Sandal": 0.0018892731379321834,
+      "Shirt": 0.007755281663994592,
+      "Sneaker": 0.002570522398759703,
+      "Bag": 0.005345375935455869,
+      "Ankle boot": 0.002665699685675713
+    },
+    "representative_seed_by_val_loss": 2,
+    "representative_selection_criterion": "min_best_val_loss",
+    "representative_best_val_loss": 0.20332796768347422,
+    "representative_confusion_matrix": [
+      [
+        841,
+        0,
+        17,
+        14,
+        3,
+        1,
+        117,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        990,
+        0,
+        8,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        15,
+        0,
+        876,
+        8,
+        47,
+        0,
+        54,
+        0,
+        0,
+        0
+      ],
+      [
+        10,
+        6,
+        8,
+        885,
+        40,
+        0,
+        48,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        45,
+        14,
+        892,
+        0,
+        46,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        985,
+        0,
+        10,
+        1,
+        4
+      ],
+      [
+        80,
+        1,
+        55,
+        19,
+        72,
+        0,
+        764,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        978,
+        0,
+        11
+      ],
+      [
+        4,
+        1,
+        0,
+        3,
+        0,
+        2,
+        2,
+        2,
+        986,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        48,
+        0,
+        947
+      ]
+    ]
+  },
+  "cnn_dropout": {
+    "model_type": "cnn_dropout",
+    "dropout_p": 0.5,
+    "param_count": 206922,
+    "per_seed": [
+      {
+        "seed": 0,
+        "param_count": 206922,
+        "best_epoch": 14,
+        "epochs_run": 19,
+        "wall_clock_sec": 117.32076979102567,
+        "best_val_loss": 0.20806880847613016,
+        "best_val_acc": 0.9258333333333333,
+        "best_val_macro_f1": 0.9258118690695418,
+        "train_loss_at_best": 0.1858449411083151,
+        "train_acc_at_best": 0.9292037037037038,
+        "final_train_loss": 0.15255706353099258,
+        "final_train_acc": 0.9411666666666667,
+        "final_val_acc": 0.9268333333333333,
+        "train_val_acc_gap_at_best": 0.003370370370370468,
+        "train_val_acc_gap_final": 0.01433333333333342,
+        "test_loss": 0.24646781346797944,
+        "test_acc": 0.9189,
+        "test_macro_f1": 0.9185362804905305,
+        "per_class_f1": {
+          "T-shirt/top": 0.8711897738446411,
+          "Trouser": 0.9869215291750503,
+          "Pullover": 0.865,
+          "Dress": 0.917203767972236,
+          "Coat": 0.8723509117792015,
+          "Sandal": 0.9844767150726089,
+          "Shirt": 0.7669953295277634,
+          "Sneaker": 0.9646365422396856,
+          "Bag": 0.986,
+          "Ankle boot": 0.9705882352941176
+        },
+        "confusion_matrix": [
+          [
+            886,
+            0,
+            21,
+            21,
+            2,
+            2,
+            63,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            981,
+            0,
+            14,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            1,
+            865,
+            8,
+            52,
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            3,
+            9,
+            925,
+            26,
+            0,
+            20,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            49,
+            24,
+            885,
+            0,
+            41,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            983,
+            0,
+            13,
+            0,
+            3
+          ],
+          [
+            112,
+            2,
+            54,
+            23,
+            63,
+            0,
+            739,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            982,
+            0,
+            12
+          ],
+          [
+            3,
+            1,
+            2,
+            2,
+            0,
+            2,
+            1,
+            3,
+            986,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            38,
+            0,
+            957
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_dropout_seed0.pt"
+      },
+      {
+        "seed": 1,
+        "param_count": 206922,
+        "best_epoch": 12,
+        "epochs_run": 17,
+        "wall_clock_sec": 95.74542729207315,
+        "best_val_loss": 0.21026565448443094,
+        "best_val_acc": 0.9231666666666667,
+        "best_val_macro_f1": 0.9228875520733866,
+        "train_loss_at_best": 0.19579213787008215,
+        "train_acc_at_best": 0.9262592592592592,
+        "final_train_loss": 0.16122682758393111,
+        "final_train_acc": 0.9381851851851852,
+        "final_val_acc": 0.9256666666666666,
+        "train_val_acc_gap_at_best": 0.0030925925925925357,
+        "train_val_acc_gap_final": 0.012518518518518595,
+        "test_loss": 0.25740230582356455,
+        "test_acc": 0.9148,
+        "test_macro_f1": 0.9144309571332704,
+        "per_class_f1": {
+          "T-shirt/top": 0.8593598448108632,
+          "Trouser": 0.984398590840463,
+          "Pullover": 0.8630831643002028,
+          "Dress": 0.9117352056168505,
+          "Coat": 0.8712967459932006,
+          "Sandal": 0.9845540607872446,
+          "Shirt": 0.7474012474012474,
+          "Sneaker": 0.9663699307616221,
+          "Bag": 0.9854927463731866,
+          "Ankle boot": 0.9706180344478217
+        },
+        "confusion_matrix": [
+          [
+            886,
+            0,
+            9,
+            16,
+            3,
+            1,
+            79,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            978,
+            0,
+            13,
+            2,
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            19,
+            1,
+            851,
+            7,
+            64,
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            5,
+            7,
+            909,
+            27,
+            0,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            45,
+            22,
+            897,
+            0,
+            34,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            988,
+            0,
+            9,
+            0,
+            3
+          ],
+          [
+            126,
+            1,
+            59,
+            23,
+            65,
+            0,
+            719,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            977,
+            0,
+            12
+          ],
+          [
+            4,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            985,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            35,
+            0,
+            958
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_dropout_seed1.pt"
+      },
+      {
+        "seed": 2,
+        "param_count": 206922,
+        "best_epoch": 7,
+        "epochs_run": 12,
+        "wall_clock_sec": 66.96930770785548,
+        "best_val_loss": 0.21071075216929117,
+        "best_val_acc": 0.9201666666666667,
+        "best_val_macro_f1": 0.9201952290183467,
+        "train_loss_at_best": 0.24402996299001906,
+        "train_acc_at_best": 0.9102592592592592,
+        "final_train_loss": 0.19019092783663008,
+        "final_train_acc": 0.9294629629629629,
+        "final_val_acc": 0.9243333333333333,
+        "train_val_acc_gap_at_best": -0.009907407407407476,
+        "train_val_acc_gap_final": 0.005129629629629595,
+        "test_loss": 0.2478348748922348,
+        "test_acc": 0.9108,
+        "test_macro_f1": 0.9107112920884921,
+        "per_class_f1": {
+          "T-shirt/top": 0.8638689866939611,
+          "Trouser": 0.9874182184197282,
+          "Pullover": 0.8593826555609995,
+          "Dress": 0.9083743842364532,
+          "Coat": 0.8588588588588588,
+          "Sandal": 0.9818731117824774,
+          "Shirt": 0.7433182047402925,
+          "Sneaker": 0.956989247311828,
+          "Bag": 0.982526210683974,
+          "Ankle boot": 0.9645030425963489
+        },
+        "confusion_matrix": [
+          [
+            844,
+            0,
+            20,
+            21,
+            4,
+            1,
+            104,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            981,
+            0,
+            15,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            12,
+            1,
+            877,
+            10,
+            47,
+            0,
+            53,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            2,
+            9,
+            922,
+            21,
+            0,
+            36,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            63,
+            29,
+            858,
+            0,
+            48,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            975,
+            0,
+            19,
+            0,
+            6
+          ],
+          [
+            88,
+            2,
+            68,
+            31,
+            65,
+            0,
+            737,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            979,
+            1,
+            15
+          ],
+          [
+            0,
+            1,
+            4,
+            2,
+            3,
+            1,
+            1,
+            4,
+            984,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            44,
+            0,
+            951
+          ]
+        ],
+        "checkpoint_path": "results/checkpoints/cnn_dropout_seed2.pt"
+      }
+    ],
+    "summary": {
+      "test_acc": {
+        "mean": 0.9148333333333333,
+        "std": 0.0040501028793517475,
+        "std_ddof": 1
+      },
+      "test_macro_f1": {
+        "mean": 0.9145595099040976,
+        "std": 0.003914077826790662,
+        "std_ddof": 1
+      },
+      "test_loss": {
+        "mean": 0.25056833139459295,
+        "std": 0.005957736072225779,
+        "std_ddof": 1
+      },
+      "best_val_loss": {
+        "mean": 0.2096817383766174,
+        "std": 0.0014144557734978396,
+        "std_ddof": 1
+      },
+      "best_val_acc": {
+        "mean": 0.9230555555555555,
+        "std": 0.0028349668493717604,
+        "std_ddof": 1
+      },
+      "best_val_macro_f1": {
+        "mean": 0.9229648833870917,
+        "std": 0.0028091184498400513,
+        "std_ddof": 1
+      },
+      "train_loss_at_best": {
+        "mean": 0.20855568065613875,
+        "std": 0.03112161967478903,
+        "std_ddof": 1
+      },
+      "train_acc_at_best": {
+        "mean": 0.9219074074074074,
+        "std": 0.010194457059231308,
+        "std_ddof": 1
+      },
+      "final_train_loss": {
+        "mean": 0.16799160631718457,
+        "std": 0.019707831162413408,
+        "std_ddof": 1
+      },
+      "final_train_acc": {
+        "mean": 0.9362716049382716,
+        "std": 0.0060819825811207155,
+        "std_ddof": 1
+      },
+      "final_val_acc": {
+        "mean": 0.925611111111111,
+        "std": 0.0012509255832441623,
+        "std_ddof": 1
+      },
+      "train_val_acc_gap_at_best": {
+        "mean": -0.0011481481481481575,
+        "std": 0.0075870124028926495,
+        "std_ddof": 1
+      },
+      "train_val_acc_gap_final": {
+        "mean": 0.010660493827160536,
+        "std": 0.004875062284901089,
+        "std_ddof": 1
+      },
+      "best_epoch": {
+        "mean": 11.0,
+        "std": 3.605551275463989,
+        "std_ddof": 1
+      },
+      "epochs_run": {
+        "mean": 16.0,
+        "std": 3.605551275463989,
+        "std_ddof": 1
+      },
+      "wall_clock_sec": {
+        "mean": 93.34516826365143,
+        "std": 25.26140071395233,
+        "std_ddof": 1
+      }
+    },
+    "per_class_f1_mean": {
+      "T-shirt/top": 0.8648062017831553,
+      "Trouser": 0.9862461128117471,
+      "Pullover": 0.8624886066204008,
+      "Dress": 0.9124377859418465,
+      "Coat": 0.8675021722104203,
+      "Sandal": 0.9836346292141104,
+      "Shirt": 0.7525715938897678,
+      "Sneaker": 0.9626652401043786,
+      "Bag": 0.9846729856857203,
+      "Ankle boot": 0.9685697707794293
+    },
+    "per_class_f1_std": {
+      "T-shirt/top": 0.005970392309439561,
+      "Trouser": 0.0016191596978766421,
+      "Pullover": 0.002855479602895325,
+      "Dress": 0.004456424421352853,
+      "Coat": 0.007503863381355952,
+      "Sandal": 0.0015260089568390858,
+      "Shirt": 0.012657050274802703,
+      "Sneaker": 0.004991375519614815,
+      "Bag": 0.0018763818219036655,
+      "Ankle boot": 0.0035219214334914367
+    },
+    "representative_seed_by_val_loss": 0,
+    "representative_selection_criterion": "min_best_val_loss",
+    "representative_best_val_loss": 0.20806880847613016,
+    "representative_confusion_matrix": [
+      [
+        886,
+        0,
+        21,
+        21,
+        2,
+        2,
+        63,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        981,
+        0,
+        14,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        1,
+        865,
+        8,
+        52,
+        0,
+        58,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        3,
+        9,
+        925,
+        26,
+        0,
+        20,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        49,
+        24,
+        885,
+        0,
+        41,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        983,
+        0,
+        13,
+        0,
+        3
+      ],
+      [
+        112,
+        2,
+        54,
+        23,
+        63,
+        0,
+        739,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        982,
+        0,
+        12
+      ],
+      [
+        3,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        3,
+        986,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        38,
+        0,
+        957
+      ]
+    ]
+  },
+  "comparison": {
+    "dropout_minus_plain_mean": {
+      "test_macro_f1": 0.002396701141401447,
+      "test_acc": 0.0023999999999999577,
+      "test_loss": -0.0013040033717950372,
+      "val_macro_f1": -0.0015332758678142655,
+      "best_val_acc": -0.0015555555555556433,
+      "best_val_loss": -0.0026032431523005384,
+      "train_val_acc_gap_at_best": -0.01658024691358025,
+      "train_val_acc_gap_final": -0.030870370370370367,
+      "best_epoch": 3.666666666666667,
+      "epochs_run": 3.666666666666666,
+      "wall_clock_sec": 22.18401195838426
+    },
+    "cnn_plain_minus_baseline": {
+      "test_macro_f1": 0.06782600174720121,
+      "test_acc": 0.06723333333333337,
+      "val_macro_f1": 0.061160737012648125,
+      "val_acc": 0.06061111111111117
+    },
+    "cnn_dropout_minus_baseline": {
+      "test_macro_f1": 0.07022270288860266,
+      "test_acc": 0.06963333333333332,
+      "val_macro_f1": 0.05962746114483386,
+      "val_acc": 0.05905555555555553
+    },
+    "hypothesis_verdict": {
+      "status": "partially_supported",
+      "train_val_gap_shrinkage": "supported",
+      "held_out_macro_f1_gain": "not_supported_flat_within_seed_noise",
+      "summary": "Partially supported. Dropout (p=0.5) clearly shrank the train\u2013validation accuracy gap (mean gap at best-val-loss epoch: +0.0154 -> -0.0011, delta -0.0166; final-epoch gap: +0.0415 -> +0.0107, delta -0.0309) and reduced seed-to-seed variance, but held-out test macro-F1 was effectively flat (0.9122 \u00b1 0.0023 vs 0.9146 \u00b1 0.0039, delta +0.0024), well within run-to-run seed noise. Early stopping on validation loss (patience 5) already prevented severe overfitting in the Plain CNN.",
+      "statistical_note": "3 seeds (0, 1, 2) describe run-to-run training noise, not a statistical significance test."
+    }
+  },
+  "exploratory_error_analysis": {
+    "note": "Post-hoc exploratory error analysis on the frozen official test set; not pre-specified hypothesis testing.",
+    "top_confused_pairs": {
+      "baseline": [
+        {
+          "true_class": "Shirt",
+          "pred_class": "T-shirt/top",
+          "count": 139
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Coat",
+          "count": 126
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Pullover",
+          "count": 126
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Pullover",
+          "count": 111
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Coat",
+          "count": 105
+        },
+        {
+          "true_class": "T-shirt/top",
+          "pred_class": "Shirt",
+          "count": 98
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Shirt",
+          "count": 83
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Shirt",
+          "count": 82
+        },
+        {
+          "true_class": "T-shirt/top",
+          "pred_class": "Dress",
+          "count": 49
+        },
+        {
+          "true_class": "Sandal",
+          "pred_class": "Sneaker",
+          "count": 44
+        }
+      ],
+      "cnn_plain_rep": [
+        {
+          "true_class": "T-shirt/top",
+          "pred_class": "Shirt",
+          "count": 117
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "T-shirt/top",
+          "count": 80
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Coat",
+          "count": 72
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Pullover",
+          "count": 55
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Shirt",
+          "count": 54
+        },
+        {
+          "true_class": "Ankle boot",
+          "pred_class": "Sneaker",
+          "count": 48
+        },
+        {
+          "true_class": "Dress",
+          "pred_class": "Shirt",
+          "count": 48
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Coat",
+          "count": 47
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Shirt",
+          "count": 46
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Pullover",
+          "count": 45
+        }
+      ],
+      "cnn_dropout_rep": [
+        {
+          "true_class": "Shirt",
+          "pred_class": "T-shirt/top",
+          "count": 112
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Coat",
+          "count": 63
+        },
+        {
+          "true_class": "T-shirt/top",
+          "pred_class": "Shirt",
+          "count": 63
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Shirt",
+          "count": 58
+        },
+        {
+          "true_class": "Shirt",
+          "pred_class": "Pullover",
+          "count": 54
+        },
+        {
+          "true_class": "Pullover",
+          "pred_class": "Coat",
+          "count": 52
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Pullover",
+          "count": 49
+        },
+        {
+          "true_class": "Coat",
+          "pred_class": "Shirt",
+          "count": 41
+        },
+        {
+          "true_class": "Ankle boot",
+          "pred_class": "Sneaker",
+          "count": 38
+        },
+        {
+          "true_class": "Dress",
+          "pred_class": "Coat",
+          "count": 26
+        }
+      ]
+    },
+    "error_grid_model": "cnn_dropout",
+    "error_grid_seed": 0,
+    "error_grid_selection_rule": "Top 6 off-diagonal confused pairs of val-selected representative Dropout CNN; 2 highest-confidence misclassifications per pair.",
+    "error_grid_samples": [
+      {
+        "test_index": 5806,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 0,
+        "pred_class": "T-shirt/top",
+        "pred_prob": 0.9999356269836426,
+        "true_prob": 6.41861988697201e-05
+      },
+      {
+        "test_index": 1771,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 0,
+        "pred_class": "T-shirt/top",
+        "pred_prob": 0.9997572302818298,
+        "true_prob": 0.0002425401471555233
+      },
+      {
+        "test_index": 2540,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 4,
+        "pred_class": "Coat",
+        "pred_prob": 0.9880377054214478,
+        "true_prob": 0.009829887188971043
+      },
+      {
+        "test_index": 6626,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 4,
+        "pred_class": "Coat",
+        "pred_prob": 0.98442542552948,
+        "true_prob": 0.01379512157291174
+      },
+      {
+        "test_index": 9074,
+        "true_id": 0,
+        "true_class": "T-shirt/top",
+        "pred_id": 6,
+        "pred_class": "Shirt",
+        "pred_prob": 0.990155816078186,
+        "true_prob": 0.009842789731919765
+      },
+      {
+        "test_index": 8832,
+        "true_id": 0,
+        "true_class": "T-shirt/top",
+        "pred_id": 6,
+        "pred_class": "Shirt",
+        "pred_prob": 0.9715186357498169,
+        "true_prob": 0.007039784919470549
+      },
+      {
+        "test_index": 9574,
+        "true_id": 2,
+        "true_class": "Pullover",
+        "pred_id": 6,
+        "pred_class": "Shirt",
+        "pred_prob": 0.9926067590713501,
+        "true_prob": 0.005149609874933958
+      },
+      {
+        "test_index": 3240,
+        "true_id": 2,
+        "true_class": "Pullover",
+        "pred_id": 6,
+        "pred_class": "Shirt",
+        "pred_prob": 0.9376361966133118,
+        "true_prob": 0.04259570688009262
+      },
+      {
+        "test_index": 3188,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 2,
+        "pred_class": "Pullover",
+        "pred_prob": 0.996839165687561,
+        "true_prob": 0.0031110874842852354
+      },
+      {
+        "test_index": 2942,
+        "true_id": 6,
+        "true_class": "Shirt",
+        "pred_id": 2,
+        "pred_class": "Pullover",
+        "pred_prob": 0.9819918870925903,
+        "true_prob": 0.0015579141909256577
+      },
+      {
+        "test_index": 4823,
+        "true_id": 2,
+        "true_class": "Pullover",
+        "pred_id": 4,
+        "pred_class": "Coat",
+        "pred_prob": 0.9497495889663696,
+        "true_prob": 0.05022343620657921
+      },
+      {
+        "test_index": 2278,
+        "true_id": 2,
+        "true_class": "Pullover",
+        "pred_id": 4,
+        "pred_class": "Coat",
+        "pred_prob": 0.9464759826660156,
+        "true_prob": 0.008418717421591282
+      }
+    ]
+  },
+  "figures": {
+    "learning_curves": "results/figures/learning_curves.png",
+    "confusion_matrices": "results/figures/confusion_matrices.png",
+    "error_grid": "results/figures/error_grid.png"
+  }
+}
