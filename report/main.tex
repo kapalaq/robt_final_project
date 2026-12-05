@@ -215,10 +215,9 @@ Other explanations are possible. Dropout models often need more epochs, and a pa
 A small two-block CNN with about 207k parameters clearly beats a tuned logistic regression on Fashion-MNIST, raising test macro-F1 from 0.844 to about 0.912. The gain is largest on the hard upper-body clothing classes. Adding dropout ($p=0.5$) to the dense head did what regularization is supposed to do, cutting the final train--validation gap from about 4 points to about 1. However, it did not translate into better held-out performance: $0.9146\pm0.0039$ vs.\ $0.9122\pm0.0023$ is within seed noise. Our hypothesis is therefore only partly supported. With early stopping in place, overfitting was not what limited this model. The main limit is telling apart shirts, T-shirts, pullovers and coats at $28\times28$ resolution.
 
 \section*{Contribution Statement}
-% TODO: replace with what each person actually did.
-\textbf{Ruslan Nagimov:} \textcolor{red}{[TODO: e.g., data loading, split, baseline]}.
-\textbf{Aibar Kenbay:} \textcolor{red}{[TODO: e.g., CNN and dropout experiments]}.
-\textbf{Dulat Zhanbyrshyn:} \textcolor{red}{[TODO: e.g., results analysis, report, slides]}.
+\textbf{Ruslan Nagimov:} data pipeline and evaluation design: dataset loading, stratified train/validation split, train-only normalization, environment and seed setup (notebook 01); logistic regression baseline and $C$ selection on validation (notebook 02); presentation slides.
+\textbf{Aibar Kenbay:} hypothesis and study write-up: hypothesis and controlled-comparison design, results interpretation and discussion, this report (LaTeX), README and reproduction instructions; video editing.
+\textbf{Dulat Zhanbyrshyn:} neural models: CNN architecture, shape and parameter checks, sanity checks, three-seed training of the plain and dropout CNNs (notebooks 03--04); final test evaluation, comparison tables, figures and error analysis (notebook 05).
 All members reviewed the full submission: code, report, slides and video.
 
 \section*{Code and Data Availability}
