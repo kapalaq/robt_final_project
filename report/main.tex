@@ -1,0 +1,235 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+
+\begin{document}
+
+\title{Does Dropout Help a Small CNN on Fashion-MNIST?\\
+A Controlled Comparison with a Logistic Regression Baseline}
+
+\author{
+\IEEEauthorblockN{Ruslan Nagimov, Aibar Kenbay, Dulat Zhanbyrshyn}
+\IEEEauthorblockA{ROBT407: Machine Learning with Applications, Fall 2026\\
+Nazarbayev University, Astana, Kazakhstan}
+}
+
+\maketitle
+
+\begin{abstract}
+We classify Fashion-MNIST clothing images into ten classes and compare three models: a multinomial logistic regression on raw pixels, a small two-layer CNN, and the same CNN with dropout ($p=0.5$) added to its classification head. All models use the same fixed train/validation split and are evaluated once on the official 10{,}000-image test set. The CNN clearly beats the linear baseline (test macro-F1 $0.912$ vs.\ $0.844$). Dropout was the one controlled change we tested. It reduced overfitting a lot: the gap between training and validation accuracy at the final epoch dropped from $4.2$ to $1.1$ percentage points. However, it did not meaningfully improve test performance ($0.9146\pm0.0039$ vs.\ $0.9122\pm0.0023$ over three seeds). So our hypothesis was only partly supported. Most remaining errors come from the visually similar upper-body classes, especially \emph{Shirt}.
+\end{abstract}
+
+\section{Introduction and Hypothesis}
+
+Fashion-MNIST~\cite{xiao2017} was made as a harder drop-in replacement for MNIST. The images are the same size, but some classes (shirts, T-shirts, pullovers, coats) look very similar at $28\times28$ resolution. This makes it a good small dataset for checking whether a convolutional network learns something a linear model cannot, and whether a standard regularizer helps.
+
+Our study has three parts. First, a classical baseline: logistic regression on flattened, standardized pixels. Second, a small CNN trained from scratch in PyTorch~\cite{pytorch}. Third, one controlled change to that CNN: adding dropout~\cite{srivastava2014} before the last linear layer. Everything else is kept the same.
+
+\textbf{Hypothesis.} Before training the dropout model, we expected that the plain CNN would overfit, with training accuracy pulling away from validation accuracy after a few epochs. Dropout randomly removes hidden units during training, so the head cannot rely on a few co-adapted features. We therefore predicted that dropout would (a) shrink the train--validation gap and (b) give a small improvement in held-out macro-F1. We also noted that early stopping already limits overfitting, so the gain in (b) could be small.
+
+\section{Dataset and Evaluation Design}
+
+\subsection{Data}
+We use Fashion-MNIST loaded through \texttt{torchvision.datasets.FashionMNIST}, which downloads it automatically. It has 70{,}000 grayscale $28\times28$ images in 10 balanced classes: 0~T-shirt/top, 1~Trouser, 2~Pullover, 3~Dress, 4~Coat, 5~Sandal, 6~Shirt, 7~Sneaker, 8~Bag, 9~Ankle boot. There are no missing values. Every image is an independent product photo, so there are no person or group dependencies to handle. We did not run an explicit duplicate check (see Section~\ref{sec:limits}).
+
+\subsection{Partitions}
+We kept the official test set untouched until all models were frozen. From the official 60{,}000 training images we made one stratified split (seed 42) into 54{,}000 training and 6{,}000 validation images (Table~\ref{tab:split}). Each class is exactly 10\% of every partition. The same split was saved to disk and reused by every notebook and every model.
+
+\begin{table}[t]
+\centering
+\caption{Partitions (all classes exactly balanced)}
+\label{tab:split}
+\begin{tabular}{lrrl}
+\toprule
+Partition & Images & Per class & Use \\
+\midrule
+Train & 54{,}000 & 5{,}400 & fitting, scaler/normalization stats \\
+Validation & 6{,}000 & 600 & tuning, early stopping \\
+Test (official) & 10{,}000 & 1{,}000 & final evaluation only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preprocessing}
+All preprocessing statistics come from the training split only. For the baseline, a \texttt{StandardScaler} is fitted inside a scikit-learn pipeline~\cite{sklearn}, so it only ever sees training data. For the CNNs, we scale pixels to $[0,1]$ and normalize them using the mean ($0.2862$) and standard deviation ($0.3532$) of the 54{,}000 training images. We use no data augmentation, so the only difference between the two CNNs is dropout.
+
+\subsection{Metrics}
+The primary metric is \textbf{macro-F1} on the test set. We also report accuracy, per-class F1, and confusion matrices. The classes are perfectly balanced, so balanced accuracy equals accuracy and we do not report it separately. Both CNN variants are trained with three seeds (0, 1, 2) on the same fixed split. We report every seed plus the mean and sample standard deviation. Three seeds only show training noise and are not a significance test.
+
+\section{Methods}
+
+\subsection{Baseline: Logistic Regression}
+We flatten each image into a 784-dimensional vector, standardize it, and fit multinomial logistic regression (L2 penalty, \texttt{lbfgs}, up to 500 iterations). We tuned the inverse regularization strength $C\in\{0.01,0.1,1,10\}$ on validation macro-F1. The strongest regularization, $C=0.01$, won (val.\ macro-F1 $0.863$), and it was also the only setting that converged within 500 iterations. We then refit with $C=0.01$ on the training split and evaluated once on the test set. Each fit takes about 6.5\,s.
+
+\subsection{CNN Architecture}
+The plain CNN follows the course's suggested starting design: two convolution/ReLU/pooling blocks and a small dense head.
+
+\begin{itemize}
+\item Input $(N,1,28,28)$
+\item Conv $3{\times}3$, 1$\to$16, pad 1, ReLU $\to (N,16,28,28)$; MaxPool 2 $\to (N,16,14,14)$
+\item Conv $3{\times}3$, 16$\to$32, pad 1, ReLU $\to (N,32,14,14)$; MaxPool 2 $\to (N,32,7,7)$
+\item Flatten $\to (N,1568)$; Linear 1568$\to$128, ReLU
+\item \emph{[Dropout $p=0.5$, dropout model only]}
+\item Linear 128$\to$10 $\to (N,10)$ raw logits
+\end{itemize}
+
+The model has \textbf{206{,}922} trainable parameters, and the dropout version has the same count because dropout has no weights. Almost all parameters (200{,}704) sit in the first dense layer, so this layer is where overfitting is most likely. That is why we put dropout there.
+
+\subsection{Training}
+Both CNNs use exactly the same setup: cross-entropy loss on raw logits (no softmax layer), Adam~\cite{kingma2015} with learning rate $10^{-3}$ and no weight decay, batch size 64, and at most 30 epochs. After each epoch we compute validation loss, accuracy and macro-F1 in \texttt{eval} mode with gradients off. Training stops when validation loss has not improved for 5 epochs, and we restore the weights from the best validation-loss epoch. The training loop is adapted from the official PyTorch tutorial~\cite{pttutorial}. For each seed we fix Python, NumPy and PyTorch RNGs and the data-loader shuffle generator.
+
+\textbf{Tuning budget.} We did not tune the CNN hyperparameters. We used the recommended defaults (Adam, $10^{-3}$, batch 64) for both variants, and fixed $p=0.5$ in advance. This keeps the comparison fair: neither CNN got extra tuning. The baseline got a 4-point grid search over $C$.
+
+\textbf{Sanity checks.} Before full training we checked one batch: shapes $(64,1,28,28)$, labels in $0..9$, a finite loss, and finite gradients for every parameter. We also overfit a 256-image subset for 25 epochs. Training loss fell from $2.26$ to $0.11$ and accuracy rose from 14\% to 98\%, which shows the training loop works.
+
+\textbf{Hardware.} All runs were on CPU (Apple arm64 laptop, macOS, 4 PyTorch threads, no GPU) with Python 3.15, PyTorch 2.15, torchvision 0.29 and scikit-learn 1.9. The exact versions are in \texttt{requirements.txt}.
+
+\section{Results}
+
+\subsection{Main Comparison}
+Table~\ref{tab:main} shows every model and seed on the test set. The CNN improves macro-F1 by about 6.8 points over logistic regression, a gap far larger than the seed-to-seed spread. Adding dropout raises the mean test macro-F1 by only $0.0024$. That is smaller than one standard deviation of either model, and the dropout seeds span $0.911$--$0.919$, which fully overlaps the plain seeds ($0.910$--$0.915$). On validation, dropout was actually slightly worse on average ($0.9230$ vs.\ $0.9245$). We read this as \emph{no clear difference} in held-out performance.
+
+\begin{table}[t]
+\centering
+\caption{Test results (10{,}000 images). Val.\ F1 is at the selected checkpoint.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & Seed & Val.\ F1 & Test Acc. & Test F1 & Time (s) \\
+\midrule
+LogReg ($C{=}0.01$) & -- & 0.8633 & 0.8452 & 0.8443 & 6 \\
+\midrule
+\multirow{4}{*}{Plain CNN} & 0 & 0.9230 & 0.9124 & 0.9117 & 70 \\
+ & 1 & 0.9243 & 0.9105 & 0.9102 & 61 \\
+ & 2 & 0.9262 & 0.9144 & 0.9146 & 83 \\
+ & mean$\pm$sd & 0.9245 & 0.9124 & \textbf{0.9122} & 71 \\
+ & & $\pm$0.0016 & $\pm$0.0020 & $\pm$0.0023 & $\pm$11 \\
+\midrule
+\multirow{4}{*}{Dropout CNN} & 0 & 0.9258 & 0.9189 & 0.9185 & 117 \\
+ & 1 & 0.9229 & 0.9148 & 0.9144 & 96 \\
+ & 2 & 0.9202 & 0.9108 & 0.9107 & 67 \\
+ & mean$\pm$sd & 0.9230 & 0.9148 & \textbf{0.9146} & 93 \\
+ & & $\pm$0.0028 & $\pm$0.0041 & $\pm$0.0039 & $\pm$25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Overfitting and Learning Curves}
+Dropout's effect is clear on overfitting (Table~\ref{tab:gap}, Fig.~\ref{fig:curves}). For the plain CNN, training loss keeps dropping while validation loss bottoms out around epoch 6--9 and then rises, so early stopping kicks in after 11--14 epochs. With dropout, training and validation curves stay close together, and the model trains longer before stopping (12--19 epochs). At the final epoch the plain CNN reaches 96.8\% training accuracy against 92.6\% validation. The dropout model reaches 93.6\% against 92.6\%. So dropout mainly lowered training fit, not raised validation fit.
+
+\begin{table}[t]
+\centering
+\caption{Train--validation accuracy gap (percentage points, mean$\pm$sd over 3 seeds)}
+\label{tab:gap}
+\begin{tabular}{lcc}
+\toprule
+ & Plain CNN & Dropout CNN \\
+\midrule
+Gap at best checkpoint & $1.54\pm0.94$ & $-0.11\pm0.76$ \\
+Gap at final epoch & $4.15\pm0.32$ & $1.07\pm0.49$ \\
+Best epoch & $7.3\pm1.5$ & $11.0\pm3.6$ \\
+Epochs run & $12.3\pm1.5$ & $16.0\pm3.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/learning_curves.png}
+\caption{Training (dashed) and validation (solid) loss and accuracy for all three seeds. Left: plain CNN; right: dropout CNN. Stars mark the best validation-loss epoch used as the checkpoint.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Per-Class Results}
+Table~\ref{tab:perclass} shows that the CNN helps every class, and helps most where the linear model struggles: Pullover ($+0.14$), Shirt ($+0.15$) and Coat ($+0.12$). Dropout changes per-class F1 by less than $0.01$ in every class, which is within seed noise.
+
+\begin{table}[t]
+\centering
+\caption{Per-class test F1 (CNN values are means over 3 seeds)}
+\label{tab:perclass}
+\begin{tabular}{lccc}
+\toprule
+Class & LogReg & Plain CNN & Dropout CNN \\
+\midrule
+T-shirt/top & 0.811 & 0.858 & 0.865 \\
+Trouser & 0.965 & 0.988 & 0.986 \\
+Pullover & 0.733 & 0.870 & 0.862 \\
+Dress & 0.851 & 0.912 & 0.912 \\
+Coat & 0.749 & 0.864 & 0.868 \\
+Sandal & 0.936 & 0.981 & 0.984 \\
+Shirt & \textbf{0.595} & \textbf{0.748} & \textbf{0.753} \\
+Sneaker & 0.924 & 0.957 & 0.963 \\
+Bag & 0.938 & 0.981 & 0.985 \\
+Ankle boot & 0.943 & 0.962 & 0.969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/confusion_matrices.png}
+\caption{Test confusion matrices for logistic regression, the plain CNN (seed 2) and the dropout CNN (seed 0). The CNN seeds shown are the ones with the lowest validation loss, picked without looking at test scores.}
+\label{fig:cm}
+\end{figure*}
+
+\subsection{Error Analysis (exploratory)}
+This analysis was done after looking at the test set, so it is exploratory and was not part of the hypothesis. The confusion matrices (Fig.~\ref{fig:cm}) show that errors for all three models sit in one block: T-shirt/top, Pullover, Coat and Shirt. Footwear and bags are almost never mistaken for clothing. For the dropout CNN (seed 0), the most common mistakes are Shirt$\to$T-shirt (112), Shirt$\to$Coat (63) and T-shirt$\to$Shirt (63). Only 739 of 1000 shirts are classified correctly. The only notable error outside this block is Ankle boot$\to$Sneaker (38). For the baseline, the same pairs dominate but are larger, e.g.\ Shirt$\to$T-shirt (139) and Pullover$\to$Coat (126).
+
+Fig.~\ref{fig:errors} shows high-confidence mistakes from these pairs. Many of them are hard even for a person: a shirt shown flat looks very much like a T-shirt at this resolution, and long-sleeved shirts, pullovers and coats differ mostly in small details like buttons, collars or zippers that are a few pixels wide. Some predictions are over 99\% confident while wrong, so the model is confidently wrong rather than unsure. A few cases also look like they could be labeling ambiguities.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/error_grid.png}
+\caption{Misclassified test images from the dropout CNN (seed 0): the two most confident mistakes from each of its six most common confusion pairs.}
+\label{fig:errors}
+\end{figure}
+
+\section{Discussion and Limitations}
+\label{sec:limits}
+
+\textbf{Why did the CNN beat the baseline?} Logistic regression treats each pixel as an independent feature, so it cannot handle small shifts or recognize local shapes. The convolution layers learn local edge and texture detectors that are shared across the image, and pooling gives some shift tolerance. This matters most for the upper-body classes, which differ in local details rather than overall silhouette.
+
+\textbf{Why did dropout not improve test scores?} We see three likely reasons. (1) Early stopping already did most of the regularizing. Because we restore the best validation-loss checkpoint, the plain CNN is used before it overfits badly. Its gap at the chosen checkpoint is only 1.5 points. (2) The model is small and the training set is fairly large (54k images), so there is not much overfitting left to remove. (3) The remaining errors look like a data problem, not a variance problem. The Shirt/T-shirt/Pullover/Coat confusion comes from low resolution and similar shapes, which regularization cannot fix. A different change, such as a wider network, more convolution layers, or augmentation, would test a different idea.
+
+Other explanations are possible. Dropout models often need more epochs, and a patience of 5 may have stopped some runs early. Seed 2 of the dropout model stopped at epoch 12, as early as the plain CNN, and it was also the weakest dropout seed. We also only tried $p=0.5$ in one position. A smaller $p$ or dropout in the convolution blocks could behave differently.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item Three seeds show training noise only. They are not enough for a significance test, and the dropout difference is well inside that noise.
+\item We did not tune the CNN learning rate or the dropout rate, so neither CNN is at its best possible setting. Because both used the same defaults, the comparison is still fair.
+\item We used one fixed validation split and no cross-validation.
+\item We did not explicitly check for duplicate or near-duplicate images between partitions.
+\item Results are from CPU runs on one machine. Training times are wall-clock and depend on that hardware. Seeds may not give identical numbers on other hardware or library versions.
+\item The error analysis was done after seeing test results and should be read as exploratory.
+\end{itemize}
+
+\section{Conclusion}
+A small two-block CNN with about 207k parameters clearly beats a tuned logistic regression on Fashion-MNIST, raising test macro-F1 from 0.844 to about 0.912. The gain is largest on the hard upper-body clothing classes. Adding dropout ($p=0.5$) to the dense head did what regularization is supposed to do, cutting the final train--validation gap from about 4 points to about 1. However, it did not translate into better held-out performance: $0.9146\pm0.0039$ vs.\ $0.9122\pm0.0023$ is within seed noise. Our hypothesis is therefore only partly supported. With early stopping in place, overfitting was not what limited this model. The main limit is telling apart shirts, T-shirts, pullovers and coats at $28\times28$ resolution.
+
+\section*{Contribution Statement}
+\textbf{Ruslan Nagimov:} data pipeline and evaluation design: dataset loading, stratified train/validation split, train-only normalization, environment and seed setup (notebook 01); logistic regression baseline and $C$ selection on validation (notebook 02); presentation slides.
+\textbf{Aibar Kenbay:} hypothesis and study write-up: hypothesis and controlled-comparison design, results interpretation and discussion, this report (LaTeX), README and reproduction instructions; video editing.
+\textbf{Dulat Zhanbyrshyn:} neural models: CNN architecture, shape and parameter checks, sanity checks, three-seed training of the plain and dropout CNNs (notebooks 03--04); final test evaluation, comparison tables, figures and error analysis (notebook 05).
+All members reviewed the full submission: code, report, slides and video.
+
+\section*{Code and Data Availability}
+Code, executed notebooks, configuration, seeds and saved results: \url{https://github.com/kapalaq/robt_final_project}. The data is downloaded automatically by \texttt{torchvision}; see the README for steps.
+
+\begin{thebibliography}{00}
+\bibitem{xiao2017} H. Xiao, K. Rasul, and R. Vollgraf, ``Fashion-MNIST: a novel image dataset for benchmarking machine learning algorithms,'' arXiv:1708.07747, 2017.
+\bibitem{pytorch} A. Paszke \emph{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Proc. NeurIPS}, 2019, pp. 8024--8035.
+\bibitem{srivastava2014} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov, ``Dropout: A simple way to prevent neural networks from overfitting,'' \emph{J. Mach. Learn. Res.}, vol. 15, pp. 1929--1958, 2014.
+\bibitem{kingma2015} D. P. Kingma and J. Ba, ``Adam: A method for stochastic optimization,'' in \emph{Proc. ICLR}, 2015.
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{pttutorial} PyTorch, ``Learn the Basics,'' PyTorch Tutorials. [Online]. Available: \url{https://pytorch.org/tutorials/beginner/basics/intro.html}
+\end{thebibliography}
+
+\end{document}
